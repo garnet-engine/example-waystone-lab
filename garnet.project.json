@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "Waystone Lab",
+  "app_id": "org.garnetengine.waystonelab",
+  "version": "0.1.0",
+  "executable": "WaystoneLab",
+  "entry": "desktop.cr",
+  "dependencies": [
+    "garnet-engine",
+    "garnet-text-system",
+    "garnet-ecs",
+    "garnet-animation",
+    "garnet-ui",
+    "garnet-text",
+    "garnet-vector"
+  ],
+  "scenes": {"paths": [], "start": null},
+  "targets": {
+    "desktop-metal": {"platform": "desktop", "backend": "metal",
+                      "dependencies": ["garnet-renderer-metal", "appkit", "garnet-text-harfbuzz", "harfbuzz"]},
+    "ios": {"platform": "ios", "backend": "metal", "entry": "ios.cr", "dependencies": ["garnet-renderer-metal"],
+            "info_plist": "Info.plist", "host": "../engine/native/ios/host.m",
+            "frameworks": ["GameController", "AVFAudio", "QuartzCore", "Metal", "UIKit", "CoreText"],
+            "link": ["../text-system/native/system_font.c"]}
+  },
+  "default_target": "desktop-metal"
+}
