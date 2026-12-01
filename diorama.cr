@@ -1,28 +1,29 @@
 require "garnet-engine"
 require "garnet-ecs/gameplay"
 require "garnet-ui/plugin"
+require "./shaders/diorama"
 
 module Garnet::Examples::WaystoneLab
   include Garnet::Prelude
   alias G = Garnet::Graphics
   alias S = Garnet::Scene::Components
 
-  CLEAR      = Color.new(0.009, 0.028, 0.038, 1)
-  SLATE      = Color.new(0.072, 0.24, 0.20, 1)
-  MOSS       = Color.new(0.12, 0.32, 0.16, 1)
-  STONE      = Color.new(0.28, 0.32, 0.28, 1)
-  PATH       = Color.new(0.35, 0.31, 0.20, 1)
-  GOLD       = Color.new(0.93, 0.48, 0.11, 1)
-  JADE       = Color.new(0.085, 0.93, 0.74, 1)
+  CLEAR = Color.new(0.009, 0.028, 0.038, 1)
+  SLATE = Color.new(0.072, 0.24, 0.20, 1)
+  MOSS  = Color.new(0.12, 0.32, 0.16, 1)
+  STONE = Color.new(0.28, 0.32, 0.28, 1)
+  PATH  = Color.new(0.35, 0.31, 0.20, 1)
+  GOLD  = Color.new(0.93, 0.48, 0.11, 1)
+  JADE  = Color.new(0.085, 0.93, 0.74, 1)
   # Magenta tells the diorama shader to paint the pixel-art traveler.
-  SPRITE     = Color.new(1, 0, 1, 1)
+  SPRITE = Color.new(1, 0, 1, 1)
   # UI colours are the original UIKit (sRGB) values.
   BACKGROUND = Color.srgb(0.058, 0.11, 0.15)
   TITLE      = Color.srgb(0.89, 0.96, 0.92)
   HINT       = Color.srgb(0.62, 0.78, 0.76)
   # Radians of orbit per logical unit dragged, and per second of `:look`.
   DRAG_ORBIT = 0.009_f32
-  LOOK_ORBIT = 2.4_f32
+  LOOK_ORBIT =   2.4_f32
   # Upper bound on the 3D view's longer side, in pixels.
   MAX_PIXELS = 900
 
@@ -50,8 +51,8 @@ module Garnet::Examples::WaystoneLab
     0.5_f32, 0.5_f32, 0_f32, -0.5_f32, 0.5_f32, 0_f32,
   ]), G::Stream(UInt32).new([0_u32, 1_u32, 2_u32, 0_u32, 2_u32, 3_u32]))
 
-  # Terrain, crystal and traveler shading (Metal).
-  SHADER = G::Fragment3D.new(metal: {{ read_file("#{__DIR__}/diorama.metal") }})
+  # Terrain, crystal and traveler shading (shaders/diorama.slang).
+  SHADER = G::Fragment3D.new(Shaders::Diorama::DIORAMA_FRAGMENT)
 
   # Spins an entity about its local Y axis.
   struct Spin < Component
@@ -135,14 +136,14 @@ module Garnet::Examples::WaystoneLab
       delta = world.resource(Actions).vec2(:look).x * LOOK_ORBIT * seconds
       world.events(Input::TouchEvent) do |touch|
         case touch.phase
-        in .begin?          then drag[touch.id] = touch.x
+        in .begin? then drag[touch.id] = touch.x
         in .move?, .end?
           if previous = drag[touch.id]?
             delta += (touch.x - previous) * DRAG_ORBIT
             drag[touch.id] = touch.x
           end
           drag.delete(touch.id) if touch.phase.end?
-        in .cancel?         then drag.delete(touch.id)
+        in .cancel? then drag.delete(touch.id)
         end
       end
       return if delta == 0
