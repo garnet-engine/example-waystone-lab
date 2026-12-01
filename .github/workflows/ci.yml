@@ -126,5 +126,7 @@ jobs:
           crystal build cli/src/main.cr -o .garnet/bin/garnet
 
       - name: Build example
+        env:
+          PKG_CONFIG_PATH: /opt/homebrew/opt/openssl@3/lib/pkgconfig:/opt/homebrew/lib/pkgconfig
         working-directory: example-waystone-lab
         run: ../.garnet/bin/garnet build --target desktop-metal
