@@ -1,5 +1,5 @@
-# Desktop build of Waystone Lab (Metal: the diorama shader is Metal Shading
-# Language). J/L or the right stick orbit; capture variables apply.
+# Desktop build of Waystone Lab in an AppKit Metal window. J/L or the right
+# stick orbit; capture variables apply.
 require "garnet-engine/desktop"
 require "garnet-text-system"
 require "./diorama"

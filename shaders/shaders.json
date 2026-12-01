@@ -1,0 +1,5 @@
+{
+  "namespace": "Garnet::Examples::WaystoneLab::Shaders",
+  "crystal": ".",
+  "programs": ["diorama.slang"]
+}
