@@ -112,6 +112,21 @@ struct Draw3D_std140
     _Array_std140_vector_float_4_2 sceneEnv;
     float4 lightmap;
     float4 lightmapRect;
+    float4x4 previousViewProjection;
+    float4x4 previousModel;
+    float4 probeBoundsMin;
+    float4 probeBoundsMax;
+    float4 probeGrid;
+    float4 clusterParams;
+    float4 reflectionBoundsMin;
+    float4 reflectionBoundsMax;
+    float4 reflectionOrigin;
+    _Array_std140_vector_float_4_2 morphWeights;
+    float4 morphParams;
+    float4 clusterGridParams;
+    float4 clusterDepthParams;
+    float4 clusterViewZ;
+    float4 instanceParams;
 };
 
 constant spvUnsafeArray<int, 168> _102 = spvUnsafeArray<int, 168>({ 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 3, 1, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 1, 4, 4, 4, 4, 4, 1, 0, 0, 0, 0, 1, 1, 5, 5, 5, 5, 5, 4, 1, 0, 0, 0, 1, 5, 5, 5, 1, 5, 5, 4, 1, 0, 0, 0, 1, 5, 5, 5, 1, 5, 5, 4, 4, 0, 0, 0, 0, 1, 5, 5, 1, 5, 5, 1, 4, 0, 0, 0, 0, 1, 5, 5, 1, 5, 5, 1, 0, 0, 0, 0, 1, 5, 5, 5, 1, 5, 5, 5, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0 });
